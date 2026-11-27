@@ -1,0 +1,261 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    color: #1c1e21;
+}
+
+.navbar {
+    background: white;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    box-shadow: 0 2px 5px #ddd;
+}
+
+.navbar h1 {
+    color: #1877f2;
+    font-size: 32px;
+}
+
+.navbar input {
+    padding: 12px 18px;
+    border: none;
+    background: #f0f2f5;
+    border-radius: 25px;
+    outline: none;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #1877f2;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 25px auto;
+}
+
+.cover-photo {
+    height: 280px;
+    background: linear-gradient(120deg, #1877f2, #83b8ff, #dceaff);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 25px;
+}
+
+.profile-header {
+    background: white;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.profile-picture img,
+.avatar {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+}
+
+.avatar {
+    background: #1877f2;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    font-weight: bold;
+}
+
+.profile-info h1 {
+    margin-bottom: 10px;
+}
+
+.profile-info p {
+    color: #65676b;
+    margin: 7px 0;
+}
+
+.friends {
+    font-weight: bold;
+}
+
+.profile-actions {
+    background: white;
+    padding: 20px 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+.profile-actions form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+#picture {
+    display: none;
+}
+
+.upload-btn {
+    background: #e7f3ff;
+    color: #1877f2;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.profile-actions input[type="text"] {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #166fe5;
+}
+
+.tabs {
+    display: flex;
+    gap: 35px;
+    padding: 20px 30px;
+    background: white;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.tabs a {
+    color: #65676b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tabs a:hover {
+    color: #1877f2;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px #ddd;
+}
+
+.card h2 {
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin: 12px 0;
+}
+
+.friend-list {
+    display: flex;
+    gap: 20px;
+    font-size: 40px;
+}
+
+.post-box textarea {
+    width: 100%;
+    height: 75px;
+    padding: 12px;
+    margin: 15px 0;
+    border: none;
+    background: #f0f2f5;
+    border-radius: 10px;
+    resize: none;
+}
+
+.post small {
+    color: #65676b;
+}
+
+.post hr {
+    margin: 15px 0;
+    border: 1px solid #eee;
+}
+
+.reactions {
+    color: #65676b;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .navbar input {
+        width: 100%;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .container {
+        margin: 10px;
+    }
+
+    .cover-photo {
+        height: 160px;
+        font-size: 18px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        gap: 20px;
+        overflow-x: auto;
+    }
+}

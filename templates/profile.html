@@ -1,0 +1,169 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Profile</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>facebook</h1>
+        <input type="text" placeholder="Search Facebook...">
+        <div class="nav-menu">
+            <a href="#">Home</a>
+            <a href="#">Friends</a>
+            <a href="#">Videos</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="cover-photo"></div>
+
+        <div class="profile-header">
+
+            <div class="profile-picture">
+                {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile">
+                {% else %}
+                    <div class="avatar">C</div>
+                {% endif %}
+            </div>
+
+            <div class="profile-info">
+                <h1>Shin</h1>
+                <p>{{ profile.bio|default:"Welcome to my Facebook profile!" }}</p>
+                <p class="friends">👥 578 Friends</p>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label for="picture" class="upload-btn">
+                    📷 Choose Profile Picture
+                </label>
+
+                <input type="file"
+                       name="profile_picture"
+                       id="picture"
+                       accept="image/*"
+                       onchange="previewImage(event)">
+
+                <input type="text"
+                       name="name"
+                       value="Shin"
+                       required>
+
+                <input type="text"
+                       name="bio"
+                       placeholder="Write something about yourself"
+                       value="{{ profile.bio }}">
+
+                <button type="submit">
+                    Save Profile
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="tabs">
+            <a href="#posts">Posts</a>
+            <a href="#about">About</a>
+            <a href="#friends">Friends</a>
+            <a href="#photos">Photos</a>
+        </div>
+
+        <div class="content">
+
+            <div class="left-column">
+
+                <div class="card" id="about">
+                    <h2>Intro</h2>
+                    <p>🌎 Lives in Philippines</p>
+                    <p>👤 Shin</p>
+                    <p>⭐ Welcome to my profile!</p>
+                </div>
+
+                <div class="card" id="friends">
+                    <h2>Friends</h2>
+                    <p>578 Friends</p>
+
+                    <div class="friend-list">
+                        <div>👤</div>
+                        <div>👤</div>
+                        <div>👤</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+                <div class="card post-box">
+                    <h2>Create Post</h2>
+                    <p>What's on your mind, Shin?</p>
+                    <textarea placeholder="Write something..."></textarea>
+                    <button type="button">Post</button>
+                </div>
+
+                <div class="card post" id="posts">
+                    <h3>Shin</h3>
+                    <small>Just now · 🌎</small>
+                    <p> uncle ni rene kapatid ni rovelyn, paki follow si kerwin </p>
+                    <hr>
+
+                    <div class="reactions">
+                        👍 Like &nbsp;&nbsp; 💬 Comment &nbsp;&nbsp; ↗ Share
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const file = event.target.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const image = document.querySelector('.profile-picture img');
+            const avatar = document.querySelector('.avatar');
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                if (image) {
+                    image.src = e.target.result;
+                } else {
+                    const newImage = document.createElement('img');
+                    newImage.src = e.target.result;
+                    newImage.alt = 'Profile';
+
+                    document.querySelector('.profile-picture').appendChild(newImage);
+
+                    if (avatar) {
+                        avatar.style.display = 'none';
+                    }
+                }
+            };
+
+            reader.readAsDataURL(file);
+        }
+    </script>
+
+</body>
+</html>
